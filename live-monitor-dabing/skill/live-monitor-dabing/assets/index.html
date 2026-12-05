@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>直播监控平台-大兵的小屋 · 场次总览</title><link rel="stylesheet" href="style.css"></head>
+<body data-view="overview">
+<aside><div class="brand"><i data-icon="wave"></i>直播监控平台-大兵的小屋</div>
+<p class="navlabel">工作空间</p><nav id="views" aria-label="工作台功能">
+<button data-view="overview"><i data-icon="grid"></i>场次总览</button>
+<button data-view="capture"><i data-icon="record"></i>录制中心</button>
+<button data-view="data"><i data-icon="chart"></i>数据分析</button>
+<button data-view="chat"><i data-icon="chat"></i>弹幕复盘</button></nav>
+<div class="railtitle"><p class="navlabel">录制场次</p><span id="count"></span></div>
+<nav id="library" aria-label="选择录制场次"></nav><button class="railhelp" id="help"><i data-icon="help"></i>使用说明</button></aside>
+<main><header><div><p class="breadcrumb">工作台 <span>/</span> <b id="crumb">场次总览</b></p><h1 id="heading">场次总览</h1></div><div class="actions"><button id="import"><i data-icon="folder"></i>导入场次</button><button class="primary" id="new"><i data-icon="plus"></i>新建录制</button></div><input type="file" id="files" webkitdirectory multiple hidden></header><p id="notice" role="status"></p>
+<section id="capture" class="panel"><div class="bar"><h2>选择录制平台</h2></div><div class="platforms"><a href="https://live.douyin.com/" target="_blank" rel="noopener"><b>抖音直播</b><span>打开抖音直播间 ↗</span></a><a href="https://live.kuaishou.com/" target="_blank" rel="noopener"><b>快手直播</b><span>打开快手直播间 ↗</span></a></div><ol class="instructions"><li><a href="live-recorder.zip" download>下载录制扩展 ZIP</a>，解压后在桌面 Chrome 116 或更高版本打开 <code>chrome://extensions</code>，开启「开发者模式」，选「加载已解压的扩展程序」，选中含 manifest.json 的目录。</li><li>在 Chrome 打开直播间，播放直播，点击工具栏的「直播录制工具」。</li><li>查看在线、点赞和累计观看，确认新弹幕已出现，再选择目录开始录制。</li><li>保留直播页和录制台，即可切回工作。停止并保存后，用「导入场次」打开录像与时间轴。</li></ol></section>
+<section id="emptyState" class="panel"><h2>导入你的第一场直播</h2><p>选择含有「录像.webm」和「时间轴.jsonl」的文件夹，即可同步查看回放和弹幕。文件在本机读取。</p><button id="firstImport" class="primary">导入我的录制</button></section><section id="scene"><div class="scenehead"><span id="meta"></span><span id="details"></span></div><h2 id="title"></h2><span id="outcome"></span></section>
+<div id="stats" class="stats"></div>
+<div class="grid"><section class="panel player"><div class="bar"><h2><i data-icon="play"></i>录像回放</h2><span id="playtime"></span></div><video controls playsinline preload="metadata"></video><div class="videofoot"><span id="videoInfo"></span><a id="room" target="_blank" rel="noopener">查看原直播间 ↗</a></div></section>
+<section class="panel timeline"><div class="bar"><h2><i data-icon="chat"></i>弹幕时间轴</h2><span id="total"></span></div><div class="search"><i data-icon="search"></i><input id="query" placeholder="搜索昵称或发言" aria-label="搜索昵称或发言"></div><div class="filters" id="filters"><button data-filter="all">全部</button><button data-filter="chat">观众发言</button><button data-filter="activity">直播动态</button></div><div id="feed"></div><button class="export" id="events"><i data-icon="download"></i>导出完整时间轴</button></section>
+<section class="panel trend"><div class="bar"><h2><i data-icon="chart"></i>指标趋势</h2><select id="metric" aria-label="趋势指标"><option value="likes">本场点赞</option><option value="online">在线人数</option><option value="views">累计观看</option></select></div><div id="chart"></div><details><summary>查看采样明细</summary><div class="scroll"><table><thead><tr><th>录像时间</th><th>在线人数</th><th>本场点赞</th><th>累计观看</th></tr></thead><tbody></tbody></table></div></details></section></div>
+</main><dialog><h2>工作台使用说明</h2><p>在「录制中心」选择平台，在直播间打开 Chrome 扩展并开始录制。录完后，使用「导入场次」选择包含录像和时间轴的文件夹。</p><p>在「数据分析」切换指标和查看采样。在「弹幕复盘」点击任意消息，录像会跳到对应时间。导入文件在当前页面打开期间可用。</p><button id="close" class="primary">知道了</button></dialog>
+<script src="dashboard.js"></script></body></html>
